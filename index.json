@@ -1413,6 +1413,33 @@
       ],
       "source": "https://github.com/mecattaf/qwen3-guard-gufo-extension"
     },
+    "qwen3_reranker_4b": {
+      "base_model": "Qwen3-Reranker-4B",
+      "description": "Qwen3-Reranker-4B yes/no cross-encoder for gufo serve rerank on gfx1151",
+      "drafting": [],
+      "homepage": "https://github.com/alextaujenis-ai/qwen3-reranker-4b-gufo",
+      "image_input": false,
+      "license": "MIT",
+      "maintainers": [
+        "@alextaujenis-ai"
+      ],
+      "quantization": [
+        "BF16"
+      ],
+      "releases": [
+        {
+          "api_version": ">= 0.3.92",
+          "digest": "sha256:55286a170081c517ebd6518c9806f87535f50eceb55faf35f72d7f1ebf188e93",
+          "notes": "First registry release. A rerank provider for Qwen3-Reranker-4B: documents pack under one forward token budget (--max-batch-tokens, ceiling 8192) and waiting requests coalesce into one fused forward, with a tuned hipBLASLt plan database shipping in the repository. Self-contained: builds on a stock Gufo v0.42.0 through GUFO_EXTENSION_DIRS; the packed-document row-key attention is compiled into the extension's own kernels and no host patch is required (earlier submissions required a fork host build; that dependency is gone). Linux and gfx1151 only. Measured on one gfx1151 host at this release, median of two independent sweeps, rank order identical, top_k_agreement 1.0: 2177.4 / 2116.5 / 1845.1 / 1500.1 prompt tokens/s at 1 / 2 / 4 / 8 streams; beside llama.cpp b13171 bf16 on the same device and corpus (1102.5 / 1110.2 / 1098.8 / 1099.0) that is 1.97x / 1.91x / 1.68x / 1.37x. Rank-identical to an fp32 transformers reference on the certified 16-document corpus: Spearman 1.0000, zero rank flips, identical top-1, mean absolute logit-margin deviation 0.0083 in the decision zone and 0.0115 over all 16 documents. Certified against host API >= 0.3.92 (stock v0.42.0); this extension hand-declares seven off-surface host launch signatures, so treat host 0.4 and above as untested until re-certified. Weights: bf16 safetensors under Apache-2.0, fetched by gufo model install, not bundled. Limits: docs/BENCHMARKS.md.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "35b93fb9603a9fee492aeda133377580e0829ba8",
+          "version": "0.1.0"
+        }
+      ],
+      "source": "https://github.com/alextaujenis-ai/qwen3-reranker-4b-gufo"
+    },
     "qwen3_reranker_8b": {
       "base_model": "Qwen3-Reranker 8B",
       "description": "Qwen3-Reranker-8B text reranking from the official BF16 safetensors on AMD Ryzen AI Max (gfx1151), served through gufo serve rerank as BF16 (default) or, opt-in, with the trunk linears quantized to Q8_0 at load",
