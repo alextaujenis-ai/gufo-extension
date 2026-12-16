@@ -1446,16 +1446,6 @@
           ],
           "revision": "1ed151ee85410016207272b5c979424af918e440",
           "version": "0.3.0"
-        },
-        {
-          "api_version": ">= 0.3.92",
-          "digest": "sha256:0c0148f0e23f3d1b39d40e4d17c43888d5fb399d06c2b5625e7f03aa81f35522",
-          "notes": "A rerank provider for Qwen3-Reranker-4B: documents pack under one forward token budget (--max-batch-tokens, ceiling 8192) and waiting requests coalesce into one fused forward, with a tuned hipBLASLt plan database shipping in the repository. The packed WMMA key sweep opens at the row-block window, so throughput rises with concurrency. Self-contained: builds on a stock Gufo v0.42.0 through GUFO_EXTENSION_DIRS; the packed-document attention is compiled into the extension's own kernels and no host patch is required. Linux and gfx1151 only. Measured on one gfx1151 host at this release, median of two independent sweeps, rank order identical, top_k_agreement 1.0: 2663.8 / 2679.6 / 2766.2 / 2805.1 prompt tokens/s at 1 / 2 / 4 / 8 streams; beside llama.cpp b13171 bf16 on the same device (1102.5 / 1110.2 / 1098.8 / 1099.0) that is 2.42x / 2.41x / 2.52x / 2.55x. FP32 golden parity certified on this binary: mean absolute margin delta 0.0083 in the decision zone and 0.0115 over all 16 documents, zero rank flips, Spearman 1.0000, served scores sha256 53b2cc9305c5ef70.... Certified against host API >= 0.3.92 (stock v0.42.0); this extension hand-declares seven off-surface host launch signatures, so treat host 0.4 and above as untested until re-certified. 121 harness tests, zero skipped. Weights: bf16 safetensors under Apache-2.0, fetched by gufo model install, not bundled. Limits: docs/BENCHMARKS.md.",
-          "platforms": [
-            "linux"
-          ],
-          "revision": "d3915c063436b02f79bccf1963f91a2e3ab25d69",
-          "version": "0.2.0"
         }
       ],
       "source": "https://github.com/alextaujenis-ai/qwen3-reranker-4b-gufo"
