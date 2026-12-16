@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "qwen3_reranker_4b",
-  "description": "Qwen3-Reranker-4B yes/no cross-encoder for gufo serve rerank on gfx1151",
+  "description": "Qwen3-Reranker-4B yes/no cross-encoder for gufo serve rerank on gfx1151: 2.43x-2.59x over llama.cpp with FP32-parity ranking, 2,680-2,841 tokens/s at 1-8 streams",
   "homepage": "https://github.com/alextaujenis-ai/qwen3-reranker-4b-gufo",
   "license": "MIT",
   "maintainers": [
@@ -17,8 +17,8 @@
   "releases": [
     {
       "version": "0.3.0",
-      "revision": "6537e75e9449a05281d0d6e0270829dea6f147b9",
-      "digest": "sha256:d371d657e1fcedfaf703ca7427bdab5a74aa3a7eaefe05bef19425302b3468c7",
+      "revision": "1ed151ee85410016207272b5c979424af918e440",
+      "digest": "sha256:588452e1fd8176fc3b8383c7c13789cf80abf57365f0bda34acd999fc9e98904",
       "api_version": ">= 0.3.92, < 0.3.93",
       "platforms": [
         "linux"
