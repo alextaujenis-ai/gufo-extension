@@ -16,6 +16,16 @@
   "image_input": false,
   "releases": [
     {
+      "version": "0.3.1",
+      "revision": "604ee4175e463acf76f129ac43cab92822055d62",
+      "digest": "sha256:6817169fb731c5e5c201d84b96d5cf6fd8f7031ae0e4ba018890471dd9da39c0",
+      "api_version": ">= 0.3.92, < 0.3.93",
+      "platforms": [
+        "linux"
+      ],
+      "notes": "v0.3.1 corrects the build documentation: the link proof in BUILD.md reads the static archive the build produces (anchored nm, verified 8 undefined host launches and 7 defined extension launches), quickstart commands run verbatim with an absolute extension path, test counts are 17 ctest and 121 harness, and the README covers generator reuse, toolchain needs, build time, and the 1_LogitScore/config.json weights requirement. No compiled line changed from 0.3.0, so its measurements stand: 2680.4 / 2692.7 / 2802.6 / 2841.3 prompt tokens/s at 1 / 2 / 4 / 8 streams on gfx1151 (warmed hipBLASLt plan cache, median of two sweeps, rank order identical, top_k_agreement 1.0), 2.43x-2.59x over llama.cpp b13171, FP32 golden parity PASS on both bands with zero rank flips and Spearman 1.0000. api_version admits exactly host API 0.3.92 (stock v0.42.0). Linux and gfx1151 only. Weights: bf16 safetensors under Apache-2.0, fetched by gufo model install, not bundled. Limits: docs/BENCHMARKS.md."
+    },
+    {
       "version": "0.3.0",
       "revision": "1ed151ee85410016207272b5c979424af918e440",
       "digest": "sha256:588452e1fd8176fc3b8383c7c13789cf80abf57365f0bda34acd999fc9e98904",
