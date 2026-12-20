@@ -1722,7 +1722,7 @@
     },
     "qwen3_reranker_4b": {
       "base_model": "Qwen3-Reranker-4B",
-      "description": "Qwen3-Reranker-4B yes/no cross-encoder for gufo serve rerank on gfx1151: 2.43x-2.59x over llama.cpp with FP32-parity ranking, 2,680-2,841 tokens/s at 1-8 streams",
+      "description": "Qwen3-Reranker-4B yes/no cross-encoder for gufo serve rerank on gfx1151: self-contained kernels, FP32-parity ranking, 2,675-2,842 tokens/s at 1-8 streams, 2.43x-2.59x over llama.cpp b13171",
       "drafting": [],
       "homepage": "https://github.com/alextaujenis-ai/qwen3-reranker-4b-gufo",
       "image_input": false,
@@ -1734,6 +1734,17 @@
         "BF16"
       ],
       "releases": [
+        {
+          "api_version": ">= 0.3.111",
+          "benchmarks": "docs/benchmarks.json",
+          "digest": "sha256:90c732c3f8240d3b7c380a3f4fd9e3549420184fcf9190b6f782f83972e5e4fc",
+          "notes": "Self-contained: the five kernel launches no public Gufo extension header reaches are ported into the extension under its own namespace gufo::qwen3_reranker::hip with attribution in THIRD_PARTY.md, so api_version is floor-only (>= 0.3.111) with no upper bound. Certified on stock Gufo v0.43.0 (Extension API 0.3.111) on gfx1151: 2674.9 / 2704.1 / 2805.2 / 2842.4 prompt tokens/s at 1 / 2 / 4 / 8 streams (warmed hipBLASLt plan cache, median of 3 repeats x 2 sweeps, rank order identical, top_k_agreement 1.0); parity with the certified v0.3.x grid on the same device, every delta inside its own cell's spread; 2.43x-2.59x over the frozen llama.cpp b13171 baseline. Ranking is byte-for-byte what 0.3.x served, with FP32 golden parity PASS on both bands, zero rank flips, Spearman 1.0000. 40-document profile: 2,829.8 prompt tokens/s, load_ready 3.00 s, peak device memory 10,946,695,168 bytes. 18 ctest targets, zero skipped. Full method, digests and arms: docs/BENCHMARKS.md and docs/benchmarks.json (gufo-benchmarks/2). Linux and gfx1151 only. Weights: bf16 safetensors under Apache-2.0, fetched by gufo model install, not bundled.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "624a4abd3ea5d764e5936772fdf4da5a7a00fe44",
+          "version": "0.4.0"
+        },
         {
           "api_version": ">= 0.3.92, < 0.3.93",
           "digest": "sha256:6817169fb731c5e5c201d84b96d5cf6fd8f7031ae0e4ba018890471dd9da39c0",
